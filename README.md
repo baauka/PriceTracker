@@ -1,63 +1,148 @@
-# Spending Tracker
+# Трекер Расходов
 
-A modern web application to track your monthly spendings organized by categories.
+Современное веб-приложение для отслеживания ежемесячных расходов по категориям и ведения дневника достижений.
 
-## Features
+## Функции
 
-- 📝 Add and track your spendings
-- 🏷️ Organize spendings by categories (Food, Clothes, Books, Sadaqa, Entertainment, etc.)
-- 📊 Visualize your spending patterns with charts and analytics
-- 📅 Filter spendings by month and year
-- 💾 Persistent storage with SQLite database
+- 📝 Добавление и отслеживание расходов
+- 🏷️ Организация расходов по категориям (Еда, Одежда, Книги, Садака, Развлечения и др.)
+- 📊 Визуализация расходов с графиками и аналитикой
+- 📅 Фильтрация расходов по месяцу и году
+- 📖 Дневник достижений - записывайте, что вы сделали за день
+- 💾 Постоянное хранение данных в SQLite базе данных
+- 💰 Валюта: Тенге (₸)
 
-## Tech Stack
+## Технологии
 
-- **Frontend**: Next.js 14 with React and TypeScript
-- **Styling**: Tailwind CSS
-- **Database**: SQLite with Prisma ORM
-- **Charts**: Recharts
+- **Frontend**: Next.js 14 с React и TypeScript
+- **Стилизация**: Tailwind CSS
+- **База данных**: SQLite с Prisma ORM
+- **Графики**: Recharts
+- **Форматирование дат**: date-fns
 
-## Getting Started
+## Начало работы
 
-1. Install dependencies:
+1. Установите зависимости:
 ```bash
 npm install
 ```
 
-2. Set up the database:
+2. Настройте базу данных:
 ```bash
 npx prisma generate
 npx prisma db push
 ```
 
-3. Run the development server:
+3. Запустите сервер разработки:
 ```bash
 npm run dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+4. Откройте [http://localhost:3000](http://localhost:3000) в браузере.
 
-## Usage
+## Использование
 
-1. **Initialize Categories**: On first use, click "Manage Categories" and initialize default categories or create your own.
+### Управление расходами
 
-2. **Add Spending**: Click "Add Spending" to record a new expense with amount, description, category, and date.
+1. **Инициализация категорий**: При первом использовании нажмите "Категории" и инициализируйте стандартные категории или создайте свои.
 
-3. **View Analytics**: Navigate to the "View Analytics" page to see visualizations of your spending patterns.
+2. **Добавление расходов**: Нажмите "+ Добавить расход" рядом с общей суммой, чтобы записать новый расход с указанием суммы, описания, категории и даты.
 
-4. **Filter by Month**: Use the month/year selectors to view spendings for specific periods.
+3. **Просмотр аналитики**: Перейдите на страницу "Аналитика" для визуализации ваших расходов с помощью графиков.
 
-## Default Categories
+4. **Фильтрация по месяцу**: Используйте селекторы месяца и года для просмотра расходов за конкретный период.
 
-- Food
-- Clothes
-- Books
-- Sadaqa
-- Entertainment
-- Transport
-- Bills
-- Healthcare
-- Other
+### Дневник достижений
 
-You can add, remove, or customize categories as needed.
+1. **Доступ к дневнику**: Нажмите кнопку "Дневник" в шапке главной страницы.
 
+2. **Выбор даты**: Выберите дату, за которую хотите посмотреть или добавить записи.
+
+3. **Добавление записей**: Нажмите "+ Добавить запись" и заполните список достижений:
+   - Добавляйте несколько пунктов с помощью кнопки "+ Добавить пункт"
+   - Пункты автоматически нумеруются (1., 2., 3. и т.д.)
+   - Удаляйте ненужные пункты кнопкой "×"
+
+4. **Редактирование и удаление**: Используйте кнопки "Редактировать" и "Удалить" для управления записями.
+
+## Стандартные категории
+
+- Еда
+- Одежда
+- Книги
+- Садака
+- Развлечения
+- Транспорт
+- Счета
+- Здоровье
+- Прочее
+
+Вы можете добавлять, удалять или настраивать категории по своему усмотрению.
+
+## Скрипты
+
+- `npm run dev` - Запуск сервера разработки
+- `npm run dev:clean` - Запуск с очисткой кэша
+- `npm run build` - Сборка для продакшена
+- `npm run start` - Запуск продакшен сервера
+- `npm run lint` - Проверка кода
+- `npm run clean` - Очистка кэша Next.js
+
+## Структура проекта
+
+```
+PriceTracker/
+├── app/
+│   ├── api/              # API роуты
+│   │   ├── categories/   # Управление категориями
+│   │   ├── spendings/   # Управление расходами
+│   │   ├── stats/       # Статистика расходов
+│   │   └── diary/       # Дневник достижений
+│   ├── diary/           # Страница дневника
+│   ├── visualize/       # Страница аналитики
+│   └── page.tsx         # Главная страница
+├── components/          # React компоненты
+├── lib/                # Утилиты (Prisma клиент)
+├── prisma/             # Схема базы данных
+└── public/             # Статические файлы
+```
+
+## Часовой пояс
+
+Приложение использует часовой пояс Казахстана (Asia/Almaty, UTC+6) для отображения времени в дневнике.
+
+## Решение проблем
+
+### Ошибка "Cannot find module" или проблемы с кэшем
+
+Если возникают проблемы с модулями или кэшем:
+
+```bash
+rm -rf .next
+npm run dev
+```
+
+Или используйте:
+
+```bash
+npm run clean && npm run dev
+```
+
+### Prisma Client не обновляется
+
+После изменений в схеме Prisma:
+
+```bash
+npx prisma generate
+rm -rf .next
+npm run dev
+```
+
+### TypeScript ошибки после добавления моделей
+
+Перезапустите TypeScript сервер в вашем IDE:
+- VS Code/Cursor: `Cmd+Shift+P` → "TypeScript: Restart TS Server"
+
+## Лицензия
+
+MIT
