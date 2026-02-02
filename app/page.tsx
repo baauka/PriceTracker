@@ -59,6 +59,27 @@ export default function Home() {
     fetchData();
   };
 
+  const handleDeleteSpending = async (id: string) => {
+    if (!confirm('Вы уверены, что хотите удалить этот расход?')) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/spendings/${id}`, {
+        method: 'DELETE',
+      });
+
+      if (response.ok) {
+        fetchData();
+      } else {
+        alert('Не удалось удалить расход');
+      }
+    } catch (error) {
+      console.error('Error deleting spending:', error);
+      alert('Произошла ошибка при удалении расхода');
+    }
+  };
+
   const totalSpent = spendings.reduce((sum, s) => sum + s.amount, 0);
 
   const months = [
@@ -165,7 +186,7 @@ export default function Home() {
               {spendings.map((spending) => (
                 <div
                   key={spending.id}
-                  className="flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors border border-slate-200"
+                  className="relative flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors border border-slate-200 group overflow-visible"
                 >
                   <div className="flex items-center gap-4 flex-1">
                     <div
@@ -181,10 +202,23 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <div className="text-right ml-4">
-                    <p className="text-xl font-bold text-slate-900">
-                      {spending.amount.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₸
-                    </p>
+                  <div className="flex items-center gap-3 relative overflow-hidden">
+                    {/* Price - smoothly shifts left on hover to make room for delete panel */}
+                    <div className="text-right transition-transform duration-300 ease-in-out group-hover:-translate-x-24">
+                      <p className="text-xl font-bold text-slate-900 whitespace-nowrap">
+                        {spending.amount.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₸
+                      </p>
+                    </div>
+                    {/* Delete panel - slides in from right on hover */}
+                    <div className="absolute right-0 top-0 bottom-0 flex items-center bg-gradient-to-l from-red-50 to-transparent px-4 -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-in-out">
+                      <button
+                        onClick={() => handleDeleteSpending(spending.id)}
+                        className="px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium whitespace-nowrap hover:bg-red-700 transition-colors shadow-sm"
+                        title="Удалить расход"
+                      >
+                        Удалить
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}
